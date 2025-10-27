@@ -127,7 +127,7 @@ def main() -> None:
             agent = agents_client.create_agent(
                 model=model_deployment_name,
                 name="my-agent",
-                instructions="あなたは、科学的なトピックの研究を支援する親切なエージェントです。",
+                instructions="あなたは、Microsoft Azure の調査・研究を支援する優秀なエージェントです。",
                 tools=deep_research_tool.definitions,
             )
             print(f"エージェントを作成しました。ID: {agent.id}")
@@ -138,7 +138,14 @@ def main() -> None:
             message = agents_client.messages.create(
                 thread_id=thread.id,
                 role="user",
-                content="昨年の量子コンピューティングに関する最新の研究を教えてください。",
+                content="""
+                マイクロソフトの2025年の最新動向について調査してください。
+                1. **技術革新や製品発表**（例：AI、クラウド、Windowsなど）  
+                2. **ビジネス戦略**（例：政府との提携、買収、パートナーシップなど）  
+                3. **財務状況**（例：収益、株価、利益率など）  
+                4. **社会的責任や環境施策**（例：持続可能性プロジェクトなど）  
+                5. **その他特定分野のトピック**（例：ゲーム事業、Azure、GitHub、LinkedInなど)
+                """,
             )
             print(f"メッセージを作成しました。ID: {message.id}")
             print("メッセージの処理を開始します... 完了までに数分かかる場合があります。しばらくお待ちください。")
