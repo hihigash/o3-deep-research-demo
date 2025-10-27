@@ -9,3 +9,8 @@ dependencies = [
     "azure-identity>=1.25.1",
     "python-dotenv>=1.2.1",
 ]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18.2",
+]
